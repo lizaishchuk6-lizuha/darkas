@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Яка ви даркас?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#11111a;--paper:#f7f7fb;--indigo:#5145b8;--indigo2:#786cf0;--muted:#77768b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 8%,#dedbff 0,transparent 28%),radial-gradient(circle at 90% 85%,#e8e6ff 0,transparent 26%);z-index:-1}
+.wrap{width:min(900px,calc(100% - 32px));margin:auto;padding:34px 0 60px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:54px}.brand{font:700 13px Unbounded,sans-serif;letter-spacing:.08em}.brand span{color:var(--indigo)}.tag{font-size:11px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+.hero{text-align:center;padding:28px 0 50px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--indigo);font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.dot{width:7px;height:7px;background:var(--indigo2);border-radius:50%;box-shadow:0 0 0 5px #e6e3ff}
+h1{font:700 clamp(38px,8vw,76px)/1.05 Unbounded,sans-serif;letter-spacing:-.065em;margin:22px 0 18px}h1 em{font-style:normal;color:var(--indigo)}.sub{max-width:520px;margin:0 auto;color:#656477;line-height:1.75;font-size:15px}
+.panel{background:#fff;border:1px solid #e9e8f2;border-radius:26px;padding:clamp(20px,5vw,42px);box-shadow:0 22px 70px #29205c0d}
+.start-meta{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:30px 0;color:#77768b;font-size:12px}.start-meta b{color:var(--ink)}
+button{font:700 14px Manrope,sans-serif;cursor:pointer;border:0}.primary{background:var(--indigo);color:white;padding:17px 28px;border-radius:13px;box-shadow:0 10px 24px #5145b83b;transition:.2s}.primary:hover{background:#40359e;transform:translateY(-2px)}.start{text-align:center}
+.quiz{display:none}.progress-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.progress{height:6px;background:#eeedf5;border-radius:20px;overflow:hidden;margin-bottom:34px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--indigo),#9288ff);border-radius:20px;transition:width .3s}
+.qnum{color:var(--indigo);font-size:12px;font-weight:800;letter-spacing:.15em}.question{font:600 clamp(21px,4vw,31px)/1.35 Unbounded,sans-serif;letter-spacing:-.04em;margin:13px 0 30px;min-height:84px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.choice{border:1px solid #e7e6ef;border-radius:15px;padding:16px 8px 13px;background:#fff;color:var(--ink);transition:.18s;min-height:95px}.choice:hover{border-color:#a7a0ef;background:#f8f7ff}.choice.selected{background:var(--indigo);border-color:var(--indigo);color:white;box-shadow:0 8px 20px #5145b82e}.num{display:block;font:700 23px Unbounded,sans-serif;margin-bottom:8px}.choice small{display:block;font-size:10px;line-height:1.3;font-weight:700;opacity:.75}
+.scale-labels{display:flex;justify-content:space-between;color:#858397;font-size:11px;margin:12px 2px 30px}.nav{display:flex;justify-content:space-between;align-items:center}.back{background:transparent;color:#77768b;padding:12px 0}.back:disabled{opacity:.25;cursor:default}
+.result{display:none;text-align:center}.result-kicker{color:var(--indigo);font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.result h2{font:700 clamp(30px,6vw,52px)/1.15 Unbounded,sans-serif;letter-spacing:-.06em;margin:14px 0 24px}.result img{width:min(100%,480px);height:350px;object-fit:cover;border-radius:20px;background:#eee;box-shadow:0 18px 45px #1b17401c}.description{max-width:570px;margin:24px auto;color:#626174;line-height:1.8;font-size:15px}.result-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}.secondary{padding:16px 22px;border-radius:13px;background:#f0eff8;color:var(--indigo)}.fine{font-size:11px;color:#9694a6;margin-top:28px}
+footer{text-align:center;margin-top:35px;color:#9997a8;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+@media(max-width:560px){.wrap{padding-top:22px}.top{margin-bottom:30px}.tag{font-size:9px}.hero{padding:18px 0 30px}.panel{border-radius:20px}.scale{gap:6px}.choice{padding:13px 3px 10px;min-height:88px;border-radius:12px}.num{font-size:18px}.choice small{font-size:9px}.question{min-height:110px}.result img{height:270px}.start-meta{gap:12px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">DARKAS<span>.</span>TEST</div><div class="tag">unofficial personality test</div></header>
+<section class="hero" id="intro"><div class="eyebrow"><i class="dot"></i> тест на визначення даркас</div><h1>ЯКА ВИ<br><em>ДАРКАС?</em></h1><p class="sub">15 запитань, 5 варіантів відповіді та одна дуже важлива місія — з'ясувати, яка саме даркас живе всередині вас.</p>
+<div class="start-meta"><span><b>15</b> запитань</span><span><b>1–5</b> шкала</span><span><b>4</b> типи даркас</span></div>
+<div class="start"><button class="primary" id="start">РОЗПОЧАТИ ТЕСТ&nbsp; ↗</button></div></section>
+<section class="panel quiz" id="quiz"><div class="progress-head"><span>Ваше дослідження</span><span id="count">01 / 15</span></div><div class="progress"><div class="bar" id="bar"></div></div>
+<div class="qnum" id="qnum">ПИТАННЯ 01</div><div class="question" id="question"></div>
+<div class="scale" id="scale"></div><div class="scale-labels"><span>← так, це я</span><span>взагалі ні →</span></div>
+<div class="nav"><button class="back" id="back">← Назад</button><button class="primary" id="next" disabled>ДАЛІ&nbsp; →</button></div></section>
+<section class="panel result" id="result"><div class="result-kicker">ваш результат визначено</div><h2 id="resultTitle"></h2><img id="resultImage" alt="Ваш тип даркас"><p class="description" id="resultText"></p><div class="result-actions"><button class="primary" id="again">ПРОЙТИ ЩЕ РАЗ ↻</button><button class="secondary" id="share">СКОПІЮВАТИ РЕЗУЛЬТАТ</button></div><div class="fine">результат тесту — виключно для гарного настрою</div></section>
+<footer>made with questionable science & lots of love · 2026</footer></main>
+<script>
+const questions=[
+"Якщо є можливість поспати ще 10 хвилин — ви нею скористаєтесь?",
+"Ви часто фотографуєте все навколо, навіть якщо це просто випадковий момент?",
+"Можете зависнути над однією думкою так, що забудете, навіщо зайшли в кімнату?",
+"Коли поруч близька людина, вам хочеться постійно бути біля неї?",
+"Ваш ідеальний план на вільний день — нічого не планувати й відпочивати?",
+"Ви помічаєте красиве світло, дивні ракурси та деталі, які інші пропускають?",
+"Вам подобається розмірковувати про сенс життя о другій ночі?",
+"Ви легко проявляєте ніжність до тих, кого любите?",
+"Якщо втомилися, то режим «лежати й не рухатись» здається найкращим рішенням?",
+"У вашій галереї є багато фото, які ви зробили просто тому, що момент був атмосферний?",
+"Ви можете перетворити звичайну розмову на філософську дискусію?",
+"Ви з тих людей, які запам'ятовують маленькі милі моменти з близькими?",
+"Вам комфортно просто мовчати й відпочивати, не вигадуючи собі справ?",
+"Побачивши щось цікаве, ви перш за все думаєте: «це треба зафіксувати»?",
+"Ви часто шукаєте прихований сенс навіть у максимально буденних речах?"
+];
+const types=[
+{key:"sleep",name:"ДАРКАС, ЯКА СПИТЬ",img:"assets/sleep.jpg",desc:"Ваш внутрішній режим — затишок, спокій і ще п'ять хвилин. Ви вмієте цінувати паузи й не бачите сенсу поспішати без дуже вагомої причини. Енергія збережена, сон — пріоритет."},
+{key:"photo",name:"ДАРКАС, ЯКА ФОТКАЄ",img:"assets/photographer.jpg",desc:"Ви ловите моменти, ракурси й атмосферу. У вас погляд людини, яка бачить кадр там, де інші бачать просто стіну. Галерея телефону, мабуть, знає про життя більше за всіх."},
+{key:"think",name:"ДАРКАС-ФІЛОСОФ",img:"assets/philosopher.jpg",desc:"Ви думаєте глибше, ніж вимагала ситуація. Одне маленьке запитання — і ось уже ніч, роздуми про всесвіт та ціла теорія. Ваш мозок не має кнопки «просто не думати»."},
+{key:"arisha",name:"ДАРКАС, ЯКА ЛЮБИТЬ АРІШУ",img:"assets/arisha.jpg",desc:"Ви — людина тепла, прив'язаності й маленьких проявів любові. Для вас важливі близькі люди, спільні моменти й та сама особлива людина, якій завжди знайдеться місце у вашому дні."}
+];
+let answers=Array(15).fill(null),idx=0;
+const $=id=>document.getElementById(id);
+function render(){ $('count').textContent=String(idx+1).padStart(2,'0')+' / 15';$('qnum').textContent='ПИТАННЯ '+String(idx+1).padStart(2,'0');$('bar').style.width=((idx+1)/15*100)+'%';$('question').textContent=questions[idx];$('scale').innerHTML='';
+for(let n=1;n<=5;n++){let b=document.createElement('button');b.className='choice'+(answers[idx]===n?' selected':'');b.innerHTML='<span class="num">'+n+'</span><small>'+(['ТАК','СКОРІШЕ ТАК','НЕ ЗНАЮ','СКОРІШЕ НІ','НІ'][n-1])+'</small>';b.onclick=()=>{answers[idx]=n;render();};$('scale').appendChild(b)}
+$('back').disabled=idx===0;$('next').disabled=answers[idx]===null;$('next').textContent=idx===14?'ПОКАЗАТИ РЕЗУЛЬТАТ ↗':'ДАЛІ →';
+}
+function finish(){let scores=[0,0,0,0];answers.forEach((a,i)=>{let value=6-a; scores[Math.floor(i/3)]+=value;});let max=Math.max(...scores);let winners=scores.map((v,i)=>v===max?i:-1).filter(i=>i>=0);let win=winners[Math.floor(Math.random()*winners.length)];let t=types[win];$('resultTitle').textContent=t.name;$('resultImage').src=t.img;$('resultText').textContent=t.desc;$('quiz').style.display='none';$('result').style.display='block';}
+$('start').onclick=()=>{$('intro').style.display='none';$('quiz').style.display='block';render()};
+$('next').onclick=()=>{if(answers[idx]===null)return;if(idx<14){idx++;render()}else finish()};
+$('back').onclick=()=>{if(idx>0){idx--;render()}};
+$('again').onclick=()=>{answers=Array(15).fill(null);idx=0;$('result').style.display='none';$('intro').style.display='block';};
+$('share').onclick=async()=>{let text='Я — '+$('resultTitle').textContent+'! А яка ти даркас?';try{await navigator.clipboard.writeText(text);$('share').textContent='СКОПІЙОВАНО ✓'}catch(e){$('share').textContent=text}};
+</script></body></html>
