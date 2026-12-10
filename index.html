@@ -66,9 +66,25 @@ function render(){ $('count').textContent=String(idx+1).padStart(2,'0')+' / 15';
 for(let n=1;n<=5;n++){let b=document.createElement('button');b.className='choice'+(answers[idx]===n?' selected':'');b.innerHTML='<span class="num">'+n+'</span><small>'+(['ТАК','СКОРІШЕ ТАК','НЕ ЗНАЮ','СКОРІШЕ НІ','НІ'][n-1])+'</small>';b.onclick=()=>{answers[idx]=n;render();};$('scale').appendChild(b)}
 $('back').disabled=idx===0;$('next').disabled=answers[idx]===null;$('next').textContent=idx===14?'ПОКАЗАТИ РЕЗУЛЬТАТ ↗':'ДАЛІ →';
 }
-function finish(){let scores=[0,0,0,0];answers.forEach((a,i)=>{let value=6-a; scores[Math.floor(i/3)]+=value;});let max=Math.max(...scores);let winners=scores.map((v,i)=>v===max?i:-1).filter(i=>i>=0);let win=winners[Math.floor(Math.random()*winners.length)];let t=types[win];$('resultTitle').textContent=t.name;$('resultImage').src=t.img;$('resultText').textContent=t.desc;$('quiz').style.display='none';$('result').style.display='block';}
+function finish(){
+  if(answers.some(a=>a===null)){return;}
+  // Кожне запитання додає бали до відповідного типу даркас.
+  const groups=[[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11]];
+  const scores=groups.map(group=>group.reduce((sum,i)=>sum+answers[i],0));
+  const max=Math.max(...scores);
+  const winners=scores.map((score,i)=>score===max?i:-1).filter(i=>i!==-1);
+  const winner=winners[Math.floor(Math.random()*winners.length)];
+  const type=types[winner];
+  $('resultTitle').textContent=type.name;
+  $('resultImage').src=type.img;
+  $('resultImage').alt=type.name;
+  $('resultText').textContent=type.desc;
+  $('quiz').style.display='none';
+  $('result').style.display='block';
+  $('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
 $('start').onclick=()=>{$('intro').style.display='none';$('quiz').style.display='block';render()};
-$('next').onclick=()=>{if(answers[idx]===null)return;if(idx<14){idx++;render()}else finish()};
+$('next').onclick=()=>{if(answers[idx]===null)return;if(idx<14){idx++;render()}else{finish()}};
 $('back').onclick=()=>{if(idx>0){idx--;render()}};
 $('again').onclick=()=>{answers=Array(15).fill(null);idx=0;$('result').style.display='none';$('intro').style.display='block';};
 $('share').onclick=async()=>{let text='Я — '+$('resultTitle').textContent+'! А яка ти даркас?';try{await navigator.clipboard.writeText(text);$('share').textContent='СКОПІЙОВАНО ✓'}catch(e){$('share').textContent=text}};
